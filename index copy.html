@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facundo Prosiuk</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="page">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="26" height="12" viewBox="0 0 26 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 1.25L10.75 10.5H1.25L6 1.25Z" stroke="currentColor" stroke-width="1.2"
+              stroke-linejoin="round" />
+            <circle cx="19.5" cy="6" r="4.6" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+        </div>
+        <p class="greeting">bienvenido.</p>
+      </div>
+    </header>
+
+    <section class="intro">
+      <h1 class="name">Facundo Prosiuk</h1>
+      <p class="role">Civil engineering student</p>
+
+      <p class="bio">
+        Used to coach public speaking and draft infrastructure earthworks, now digitizing archived documents at my
+        university, designing things, and trying to survive calculus.
+      </p>
+
+      <p class="contact">
+        For contact mail me
+        <button class="email-pill" type="button" data-email="prosiuk@proton.me"
+          aria-label="Copy email address prosiuk@proton.me">
+          <span class="email-text">prosiuk@proton.me</span>
+          <span class="email-icon email-icon-copy" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5.5" y="5.5" width="8" height="8" rx="1.6" stroke="currentColor" stroke-width="1.35" />
+              <path
+                d="M10.5 5.5V4.1C10.5 3.21634 9.78366 2.5 8.9 2.5H4.1C3.21634 2.5 2.5 3.21634 2.5 4.1V8.9C2.5 9.78366 3.21634 10.5 4.1 10.5H5.5"
+                stroke="currentColor" stroke-width="1.35" />
+            </svg>
+          </span>
+          <span class="email-icon email-icon-check" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3.2 8.4L6.4 11.5L12.8 4.8" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+        or find me on <a class="text-link" href="#x">X</a> and <a class="text-link" href="#linkedin">LinkedIn</a>.
+      </p>
+    </section>
+
+    <div class="hero-canvas-wrap">
+      <canvas id="top-visual"></canvas>
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('top-visual');
+    const ctx = canvas.getContext('2d');
+    let width = 0, height = 0;
+    let phase = 0;
+
+    const FREQ = 0.025;
+    const BASE_LEVEL = 0.4;
+    const MAX_LEVEL = 1;
+    let targetLevel = BASE_LEVEL;
+    let currentLevel = BASE_LEVEL;
+
+    const BASE_COLOR = [28, 28, 30];
+    const COLOR_FIRST_HOVER_MS = 1000;
+    const COLOR_TRANSITION_MS = 3000;
+    const COLOR_INTERVAL_MS = 5000;
+    let colorAnimStart = -Infinity;
+    let colorAnimDuration = COLOR_TRANSITION_MS;
+    let colorInterval = null;
+
+    const layers = Array.from({ length: 6 }, (_, i) => ({
+      opacity: 1 - i * 0.16,
+      ampScale: (1 - i * 0.14) * (0.8 + Math.random() * 0.4),
+      phaseOffset: -i * 0.35 + (Math.random() - 0.5) * 0.5,
+      wobbleSpeed: 0.00025 + Math.random() * 0.00035,
+      wobbleSeed: Math.random() * Math.PI * 2,
+      fromColor: [...BASE_COLOR],
+      targetColor: [...BASE_COLOR],
+      currentColor: [...BASE_COLOR]
+    }));
+
+    function randomRgb() {
+      const h = Math.random() * 360;
+      const s = 0.72;
+      const l = 0.52;
+      const c = (1 - Math.abs(2 * l - 1)) * s;
+      const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+      const m = l - c / 2;
+      let r = 0, g = 0, b = 0;
+
+      if (h < 60) [r, g, b] = [c, x, 0];
+      else if (h < 120) [r, g, b] = [x, c, 0];
+      else if (h < 180) [r, g, b] = [0, c, x];
+      else if (h < 240) [r, g, b] = [0, x, c];
+      else if (h < 300) [r, g, b] = [x, 0, c];
+      else[r, g, b] = [c, 0, x];
+
+      return [
+        Math.round((r + m) * 255),
+        Math.round((g + m) * 255),
+        Math.round((b + m) * 255)
+      ];
+    }
+
+    function lerpColor(a, b, t) {
+      return [
+        Math.round(a[0] + (b[0] - a[0]) * t),
+        Math.round(a[1] + (b[1] - a[1]) * t),
+        Math.round(a[2] + (b[2] - a[2]) * t)
+      ];
+    }
+
+    let lastMouseX = null;
+    let lastMouseY = null;
+    let lastMouseTime = 0;
+
+    function startColorTransition(toRandom, durationMs = COLOR_TRANSITION_MS) {
+      colorAnimStart = performance.now();
+      colorAnimDuration = durationMs;
+      for (const layer of layers) {
+        layer.fromColor = [...layer.currentColor];
+        layer.targetColor = toRandom ? randomRgb() : [...BASE_COLOR];
+      }
+    }
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw(now = performance.now()) {
+      ctx.clearRect(0, 0, width, height);
+
+      // Slow motion: suaviza la altura y vuelve despacio al reposo
+      if (now - lastMouseTime > 50) {
+        targetLevel += (BASE_LEVEL - targetLevel) * 0.03;
+      }
+      currentLevel += (targetLevel - currentLevel) * 0.035;
+      phase += 0.002;
+
+      const centerY = height / 2;
+      const centerX = width / 2;
+      const maxAmplitude = Math.max(0, height * 0.46);
+
+      ctx.lineWidth = 1.25;
+
+      for (const layer of layers) {
+        const wobbleAmp = 1 + 0.2 * Math.cos(now * layer.wobbleSpeed * 0.8 + layer.wobbleSeed);
+        const amplitude = Math.min(maxAmplitude, maxAmplitude * currentLevel * layer.ampScale * wobbleAmp * 1.2);
+        const layerPhase = phase + layer.phaseOffset;
+
+        const colorProgress = Math.min(1, Math.max(0, (now - colorAnimStart) / colorAnimDuration));
+        layer.currentColor = lerpColor(layer.fromColor, layer.targetColor, colorProgress);
+
+        const [r, g, b] = layer.currentColor;
+        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${layer.opacity})`;
+        ctx.beginPath();
+
+        for (let x = 0; x <= width; x += 2) {
+          const y = centerY + amplitude * Math.cos((x - centerX) * FREQ + layerPhase);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    const canvasWrap = canvas.parentElement;
+    canvasWrap.addEventListener('mouseenter', () => {
+      clearInterval(colorInterval);
+      startColorTransition(true, COLOR_FIRST_HOVER_MS);
+      colorInterval = setInterval(() => startColorTransition(true, COLOR_TRANSITION_MS), COLOR_INTERVAL_MS);
+    });
+
+    canvasWrap.addEventListener('mouseleave', () => {
+      clearInterval(colorInterval);
+      colorInterval = null;
+      startColorTransition(false, COLOR_FIRST_HOVER_MS);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      const now = performance.now();
+      if (lastMouseX !== null) {
+        const dt = Math.max(now - lastMouseTime, 8);
+        const speed = Math.hypot(e.clientX - lastMouseX, e.clientY - lastMouseY) / dt;
+        const mapped = BASE_LEVEL + Math.min(speed / 2.2, 1) * (MAX_LEVEL - BASE_LEVEL);
+        targetLevel += (mapped - targetLevel) * 0.2;
+      }
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+      lastMouseTime = now;
+    });
+
+    window.addEventListener('resize', resize);
+    resize();
+    draw();
+  </script>
+
+  <script>
+    const emailPill = document.querySelector(".email-pill");
+    const emailText = emailPill.querySelector(".email-text");
+    const originalEmail = emailPill.dataset.email;
+    let copyTimeout;
+    let fadeTimeout;
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      temp.remove();
+    }
+
+    function swapEmailText(nextText, copied) {
+      clearTimeout(fadeTimeout);
+      emailPill.classList.add("is-fading");
+
+      fadeTimeout = setTimeout(() => {
+        emailText.textContent = nextText;
+        emailPill.classList.toggle("is-copied", copied);
+        requestAnimationFrame(() => {
+          emailPill.classList.remove("is-fading");
+        });
+      }, 150);
+    }
+
+    emailPill.addEventListener("click", async () => {
+      try {
+        await copyToClipboard(originalEmail);
+      } catch (_) { }
+
+      clearTimeout(copyTimeout);
+      swapEmailText("Copied", true);
+
+      copyTimeout = setTimeout(() => {
+        swapEmailText(originalEmail, false);
+      }, 1800);
+    });
+  </script>
+
+
+</body>
+
+</html>

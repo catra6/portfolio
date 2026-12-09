@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fprosiuk</title>
+  <link rel="icon" type="image/png" href="pic/catra.png">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="page">
+    <header class="top-bar">
+      <div class="brand">
+        <button class="greeting" type="button" aria-label="Switch language">
+          <span class="greeting-text"></span>
+          <span class="greeting-flag" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div class="intro-header">
+        <div class="intro-identity">
+          <h1 class="name">Facundo Prosiuk</h1>
+          <p class="role" data-i18n="role"></p>
+        </div>
+
+        <a class="email-pill cv-pill" id="cv-download" href="cv/fprosiuk-cv-en.pdf" download aria-label="Download CV">
+          <span class="email-text" data-i18n="cvLabel"></span>
+          <span class="email-icon email-icon-copy" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 2.5V10.5M8 10.5L4.8 7.3M8 10.5L11.2 7.3M3 13.5H13" stroke="currentColor" stroke-width="1.35"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <p class="bio" data-i18n="bio"></p>
+
+      <p class="contact">
+        <span data-i18n="contactPrefix"></span>
+        <button class="email-pill" type="button" data-email="prosiuk@proton.me"
+          aria-label="Copy email address prosiuk@proton.me">
+          <span class="email-text">prosiuk@proton.me</span>
+          <span class="email-icon email-icon-copy" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5.5" y="5.5" width="8" height="8" rx="1.6" stroke="currentColor" stroke-width="1.35" />
+              <path
+                d="M10.5 5.5V4.1C10.5 3.21634 9.78366 2.5 8.9 2.5H4.1C3.21634 2.5 2.5 3.21634 2.5 4.1V8.9C2.5 9.78366 3.21634 10.5 4.1 10.5H5.5"
+                stroke="currentColor" stroke-width="1.35" />
+            </svg>
+          </span>
+          <span class="email-icon email-icon-check" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3.2 8.4L6.4 11.5L12.8 4.8" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+        <span data-i18n="contactMiddle"></span>
+        <a class="email-pill" href="https://www.linkedin.com/in/prosiuk/" target="_blank" rel="noopener noreferrer"
+          aria-label="Open LinkedIn profile">
+          <span class="email-text">LinkedIn</span>
+          <span class="email-icon email-icon-copy" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M4.2 6.5V12.2M4.2 3.8C4.2 4.24 3.84 4.6 3.4 4.6C2.96 4.6 2.6 4.24 2.6 3.8C2.6 3.36 2.96 3 3.4 3C3.84 3 4.2 3.36 4.2 3.8Z"
+                stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+              <path d="M7.2 12.2V8.8C7.2 7.47 8.27 6.4 9.6 6.4C10.93 6.4 12 7.47 12 8.8V12.2" stroke="currentColor"
+                stroke-width="1.35" stroke-linecap="round" />
+            </svg>
+          </span>
+        </a>.
+      </p>
+    </section>
+
+    <div class="hero-canvas-wrap">
+      <canvas id="top-visual"></canvas>
+    </div>
+
+    <section class="tabbed-section" aria-label="Profile sections">
+      <div class="tabs-bar" role="tablist" aria-label="Sections">
+        <div class="tab-indicator" aria-hidden="true">
+          <svg class="tab-cap tab-cap-left" viewBox="0 0 36 36" preserveAspectRatio="none">
+            <path d="M36 0 C22 0 14 36 0 36 H36 Z" />
+          </svg>
+          <svg class="tab-cap tab-cap-right" viewBox="0 0 36 36" preserveAspectRatio="none">
+            <path d="M0 0 C14 0 22 36 36 36 H0 Z" />
+          </svg>
+        </div>
+
+        <button class="tab-btn" type="button" role="tab" id="tab-projects" aria-selected="false"
+          aria-controls="panel-projects" data-tab="projects" tabindex="-1">
+          <span class="tab-label" data-i18n="tabProjects"></span>
+        </button>
+
+        <button class="tab-btn is-active" type="button" role="tab" id="tab-experience" aria-selected="true"
+          aria-controls="panel-experience" data-tab="experience">
+          <span class="tab-label" data-i18n="tabExperience"></span>
+        </button>
+
+        <button class="tab-btn" type="button" role="tab" id="tab-education" aria-selected="false"
+          aria-controls="panel-education" data-tab="education" tabindex="-1">
+          <span class="tab-label" data-i18n="tabEducation"></span>
+        </button>
+      </div>
+
+      <div class="tabs-panel-shell">
+        <section class="tab-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects"
+          data-panel="projects" hidden>
+          <div class="experience">
+            <article class="exp-item">
+              <div class="exp-header">
+                <div>
+                  <h2 class="exp-company" data-i18n="proj1Title"></h2>
+                  <p class="exp-role" data-i18n="proj1Role"></p>
+                </div>
+                <span class="exp-date" data-i18n="proj1Date"></span>
+              </div>
+              <div class="exp-body">
+                <p data-i18n="proj1P1"></p>
+              </div>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-header">
+                <div>
+                  <h2 class="exp-company" data-i18n="proj2Title"></h2>
+                  <p class="exp-role" data-i18n="proj2Role"></p>
+                </div>
+                <span class="exp-date">2026</span>
+              </div>
+              <div class="exp-body">
+                <p data-i18n="proj2P1"></p>
+              </div>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-header">
+                <div>
+                  <h2 class="exp-company" data-i18n="proj3Title"></h2>
+                  <p class="exp-role" data-i18n="proj3Role"></p>
+                </div>
+                <span class="exp-date" data-i18n="proj3Date"></span>
+              </div>
+              <div class="exp-body">
+                <p data-i18n="proj3P1"></p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel is-active" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience"
+          data-panel="experience">
+          <div class="experience">
+            <article class="exp-item">
+              <div class="exp-header">
+                <div>
+                  <h2 class="exp-company">FCV Sur Vial</h2>
+                  <p class="exp-role" data-i18n="exp1Role"></p>
+                </div>
+                <span class="exp-date">2026</span>
+              </div>
+              <div class="exp-body">
+                <p data-i18n="exp1P1"></p>
+                <p data-i18n="exp1P2"></p>
+              </div>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-header">
+                <div>
+                  <h2 class="exp-company">SIMCON</h2>
+                  <p class="exp-role" data-i18n="exp2Role"></p>
+                </div>
+                <span class="exp-date">2026</span>
+              </div>
+              <div class="exp-body">
+                <p data-i18n="exp2P1"></p>
+                <p data-i18n="exp2P2"></p>
+              </div>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-header">
+                <div>
+                  <h2 class="exp-company">Freelancer</h2>
+                  <p class="exp-role" data-i18n="exp3Role"></p>
+                </div>
+                <span class="exp-date">2022 - 2025</span>
+              </div>
+              <div class="exp-body">
+                <p data-i18n="exp3P1"></p>
+                <p data-i18n="exp3P2"></p>
+              </div>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-header">
+                <div>
+                  <h2 class="exp-company" data-i18n="exp4Title"></h2>
+                  <p class="exp-role" data-i18n="exp4Role"></p>
+                </div>
+                <span class="exp-date">2020 - 2024</span>
+              </div>
+              <div class="exp-body">
+                <p data-i18n="exp4P1"></p>
+                <p data-i18n="exp4P2"></p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-education" role="tabpanel" aria-labelledby="tab-education"
+          data-panel="education" hidden>
+          <div class="experience">
+            <article class="exp-item">
+              <div class="exp-header">
+                <div>
+                  <h2 class="exp-company">Universidad Tecnológica Nacional</h2>
+                  <p class="exp-role" data-i18n="edu1Role"></p>
+                </div>
+                <span class="exp-date" data-i18n="edu1Date"></span>
+              </div>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-header">
+                <div>
+                  <h2 class="exp-company" data-i18n="edu2Title"></h2>
+                  <p class="exp-role" data-i18n="edu2Role"></p>
+                </div>
+                <span class="exp-date">2023</span>
+              </div>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-header">
+                <div>
+                  <h2 class="exp-company" data-i18n="edu3Title"></h2>
+                  <p class="exp-role" data-i18n="edu3Role"></p>
+                </div>
+                <span class="exp-date">2023</span>
+              </div>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-header">
+                <div>
+                  <h2 class="exp-company">UNISAL</h2>
+                  <p class="exp-role" data-i18n="edu4Role"></p>
+                </div>
+                <span class="exp-date">2020 - 2023</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-blur" aria-hidden="true"></div>
+
+  <!-- Canvas animation script -->
+  <script>
+    const canvas = document.getElementById('top-visual');
+    const ctx = canvas.getContext('2d');
+    let width, height, points = [];
+    const mouse = { x: -1000, y: -1000 };
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.scale(dpr, dpr);
+    }
+
+    function initPoints(count = 18) {
+      points = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        for (let j = i + 1; j < points.length; j++) {
+          const p2 = points[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 130) {
+            ctx.strokeStyle = `rgba(236, 72, 153, ${1 - dist / 130})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+
+        const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (mDist < 150) {
+          ctx.strokeStyle = `rgba(20, 20, 20, ${0.4 * (1 - mDist / 150)})`;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = '#111';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    canvas.addEventListener('mousemove', e => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+    canvas.addEventListener('mouseleave', () => { mouse.x = -1000; mouse.y = -1000; });
+
+    window.addEventListener('resize', () => { resize(); initPoints(); });
+    resize();
+    initPoints();
+    draw();
+  </script>
+
+  <!-- Tabs script -->
+  <script>
+    (() => {
+      const tabsBar = document.querySelector(".tabs-bar");
+      const indicator = tabsBar ? tabsBar.querySelector(".tab-indicator") : null;
+      const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+      const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
+      let panelSwitchTimeout;
+      let stretchTimeout;
+
+      function syncIndicatorImmediate() {
+        const activeBtn = tabsBar && tabsBar.querySelector(".tab-btn.is-active");
+        if (!indicator || !activeBtn || !tabsBar) return;
+
+        const barRect = tabsBar.getBoundingClientRect();
+        const btnRect = activeBtn.getBoundingClientRect();
+        const left = btnRect.left - barRect.left;
+
+        indicator.style.transition = "none";
+        indicator.style.transform = `translate3d(${left}px, 0, 0)`;
+        indicator.style.width = `${btnRect.width}px`;
+        void indicator.offsetWidth;
+      }
+
+      function animateIndicatorTo(prevBtn, nextBtn) {
+        if (!indicator || !nextBtn || !tabsBar) return;
+
+        const barRect = tabsBar.getBoundingClientRect();
+        const nextRect = nextBtn.getBoundingClientRect();
+        const nextLeft = nextRect.left - barRect.left;
+        const nextWidth = nextRect.width;
+
+        if (!prevBtn || prevBtn === nextBtn) {
+          indicator.style.transition = "none";
+          indicator.style.transform = `translate3d(${nextLeft}px, 0, 0)`;
+          indicator.style.width = `${nextWidth}px`;
+          return;
+        }
+
+        const prevRect = prevBtn.getBoundingClientRect();
+        const prevLeft = prevRect.left - barRect.left;
+        const prevRight = prevLeft + prevRect.width;
+        const nextRight = nextLeft + nextWidth;
+
+        const spanLeft = Math.min(prevLeft, nextLeft);
+        const spanWidth = Math.max(prevRight, nextRight) - spanLeft;
+
+        clearTimeout(stretchTimeout);
+
+        indicator.style.transition =
+          "transform 170ms cubic-bezier(0.2, 0.9, 0.3, 1), width 170ms cubic-bezier(0.2, 0.9, 0.3, 1)";
+        indicator.style.transform = `translate3d(${spanLeft}px, 0, 0)`;
+        indicator.style.width = `${spanWidth}px`;
+
+        stretchTimeout = setTimeout(() => {
+          indicator.style.transition =
+            "transform 230ms cubic-bezier(0.25, 1, 0.35, 1), width 230ms cubic-bezier(0.25, 1, 0.35, 1)";
+          indicator.style.transform = `translate3d(${nextLeft}px, 0, 0)`;
+          indicator.style.width = `${nextWidth}px`;
+        }, 115);
+      }
+
+      function activateTab(targetBtn, moveFocus = false) {
+        const prevBtn = tabButtons.find((btn) => btn.classList.contains("is-active"));
+        const targetName = targetBtn.dataset.tab;
+
+        tabButtons.forEach((btn) => {
+          const isSelected = btn === targetBtn;
+          btn.classList.toggle("is-active", isSelected);
+          btn.setAttribute("aria-selected", String(isSelected));
+          btn.tabIndex = isSelected ? 0 : -1;
+        });
+
+        animateIndicatorTo(prevBtn, targetBtn);
+
+        if (moveFocus) {
+          targetBtn.focus();
+        }
+
+        clearTimeout(panelSwitchTimeout);
+        const activePanel = tabPanels.find((panel) => !panel.hidden);
+        const nextPanel = tabPanels.find((panel) => panel.dataset.panel === targetName);
+
+        if (!nextPanel || activePanel === nextPanel) return;
+
+        if (activePanel) {
+          activePanel.classList.remove("is-visible");
+          panelSwitchTimeout = setTimeout(() => {
+            activePanel.classList.remove("is-active");
+            activePanel.hidden = true;
+
+            nextPanel.hidden = false;
+            nextPanel.classList.add("is-active");
+            void nextPanel.offsetWidth;
+            nextPanel.classList.add("is-visible");
+          }, 120);
+        } else {
+          nextPanel.hidden = false;
+          nextPanel.classList.add("is-active");
+          void nextPanel.offsetWidth;
+          nextPanel.classList.add("is-visible");
+        }
+      }
+
+      const initialPanel = document.querySelector(".tab-panel.is-active");
+      if (initialPanel) {
+        initialPanel.hidden = false;
+        initialPanel.classList.add("is-visible");
+      }
+
+      requestAnimationFrame(() => {
+        syncIndicatorImmediate();
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncIndicatorImmediate);
+      }
+      window.addEventListener("resize", syncIndicatorImmediate);
+
+      tabButtons.forEach((btn, idx) => {
+        btn.addEventListener("click", () => activateTab(btn, false));
+
+        btn.addEventListener("keydown", (e) => {
+          let nextIdx = null;
+          if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabButtons.length;
+          else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+          else if (e.key === "Home") nextIdx = 0;
+          else if (e.key === "End") nextIdx = tabButtons.length - 1;
+
+          if (nextIdx !== null) {
+            e.preventDefault();
+            activateTab(tabButtons[nextIdx], true);
+          }
+        });
+      });
+    })();
+  </script>
+
+  <!-- Email copy script -->
+  <script>
+    document.querySelectorAll("button.email-pill").forEach((emailPill) => {
+      const emailText = emailPill.querySelector(".email-text");
+      const originalEmail = emailPill.dataset.email;
+      let copyTimeout;
+      let fadeTimeout;
+
+      async function copyToClipboard(text) {
+        if (!text) return;
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+      }
+
+      function swapEmailText(nextText, copied) {
+        clearTimeout(fadeTimeout);
+        emailPill.classList.add("is-fading");
+
+        fadeTimeout = setTimeout(() => {
+          emailText.textContent = nextText;
+          emailPill.classList.toggle("is-copied", copied);
+          requestAnimationFrame(() => {
+            emailPill.classList.remove("is-fading");
+          });
+        }, 150);
+      }
+
+      emailPill.addEventListener("click", async () => {
+        if (!originalEmail) return;
+        try {
+          await copyToClipboard(originalEmail);
+        } catch (_) { }
+
+        const currentLang = document.documentElement.lang || "en";
+        const copiedLabel = (translations[currentLang] && translations[currentLang].copied) || "Copied";
+
+        clearTimeout(copyTimeout);
+        swapEmailText(copiedLabel, true);
+
+        copyTimeout = setTimeout(() => {
+          swapEmailText(originalEmail, false);
+        }, 1800);
+      });
+    });
+  </script>
+
+  <!-- Language switcher script -->
+  <script>
+    const greetingBtn = document.querySelector(".greeting");
+    const greetingText = greetingBtn.querySelector(".greeting-text");
+    const greetingFlag = greetingBtn.querySelector(".greeting-flag");
+
+    const languages = [
+      {
+        code: "es",
+        label: "Spanish",
+        text: "Bienvenido",
+        flag: '<svg width="14" height="10" viewBox="0 0 14 10" xmlns="http://www.w3.org/2000/svg"><clipPath id="es"><rect width="14" height="10" rx="1.5"/></clipPath><g clip-path="url(#es)"><rect width="14" height="10" fill="#AA151B"/><rect y="2.5" width="14" height="5" fill="#F1BF00"/></g></svg>'
+      },
+      {
+        code: "en",
+        label: "English",
+        text: "Welcome",
+        flag: '<svg width="14" height="10" viewBox="0 0 14 10" xmlns="http://www.w3.org/2000/svg"><clipPath id="gb"><rect width="14" height="10" rx="1.5"/></clipPath><g clip-path="url(#gb)"><rect width="14" height="10" fill="#012169"/><path d="M0 0L14 10M14 0L0 10" stroke="#FFF" stroke-width="2"/><path d="M0 0L14 10M14 0L0 10" stroke="#C8102E" stroke-width="1"/><path d="M7 0V10M0 5H14" stroke="#FFF" stroke-width="3"/><path d="M7 0V10M0 5H14" stroke="#C8102E" stroke-width="1.6"/></g></svg>'
+      },
+      {
+        code: "de",
+        label: "German",
+        text: "Willkommen",
+        flag: '<svg width="14" height="10" viewBox="0 0 14 10" xmlns="http://www.w3.org/2000/svg"><clipPath id="de"><rect width="14" height="10" rx="1.5"/></clipPath><g clip-path="url(#de)"><rect width="14" height="3.34" fill="#111"/><rect y="3.33" width="14" height="3.34" fill="#DD0000"/><rect y="6.66" width="14" height="3.34" fill="#FFCE00"/></g></svg>'
+      },
+      {
+        code: "it",
+        label: "Italian",
+        text: "Benvenuto",
+        flag: '<svg width="14" height="10" viewBox="0 0 14 10" xmlns="http://www.w3.org/2000/svg"><clipPath id="it"><rect width="14" height="10" rx="1.5"/></clipPath><g clip-path="url(#it)"><rect width="4.67" height="10" fill="#009246"/><rect x="4.67" width="4.67" height="10" fill="#F4F4F4"/><rect x="9.33" width="4.67" height="10" fill="#CE2B37"/></g></svg>'
+      },
+      {
+        code: "fr",
+        label: "French",
+        text: "Bienvenue",
+        flag: '<svg width="14" height="10" viewBox="0 0 14 10" xmlns="http://www.w3.org/2000/svg"><clipPath id="fr"><rect width="14" height="10" rx="1.5"/></clipPath><g clip-path="url(#fr)"><rect width="4.67" height="10" fill="#0055A4"/><rect x="4.67" width="4.67" height="10" fill="#F4F4F4"/><rect x="9.33" width="4.67" height="10" fill="#EF4135"/></g></svg>'
+      },
+      {
+        code: "ru",
+        label: "Russian",
+        text: "Добро пожаловать",
+        flag: '<svg width="14" height="10" viewBox="0 0 14 10" xmlns="http://www.w3.org/2000/svg"><clipPath id="ru"><rect width="14" height="10" rx="1.5"/></clipPath><g clip-path="url(#ru)"><rect width="14" height="3.34" fill="#F4F4F4"/><rect y="3.33" width="14" height="3.34" fill="#0039A6"/><rect y="6.66" width="14" height="3.34" fill="#D52B1E"/></g></svg>'
+      }
+    ];
+
+    const translations = {
+      en: {
+        cvLabel: "My resume",
+        copied: "Copied",
+        role: "Civil engineering student",
+        bio: "Used to coach public speaking and draft infrastructure earthworks, now digitizing archived documents at my university, designing things, and trying to survive calculus.",
+        contactPrefix: "For contact mail me",
+        contactMiddle: "or find me on",
+        tabExperience: "Experience",
+        tabEducation: "Education",
+        tabProjects: "Projects",
+        exp1Role: "As-built drafter",
+        exp1P1: "I joined FCV Sur Vial to handle earthworks as-built drawings for Genneia, Argentina's largest renewable energy company. We were tasked to clear a backlog of overdue earthworks, for myself that meant learning construction documentation workflows on the fly.",
+        exp1P2: "Along the way, I built drafting shortcuts and workflows that cut hours of repetitive CAD work down to a fraction of the time.",
+        exp2Role: "Instructor and technician",
+        exp2P1: "Joining an experimental driving program built around mental health was certainly not on my 2026 bingo card, yet there I was. I was the bridge between technical setup and instruction, adapting the virtual driving environments while coaching over 30 learners whose anxiety or traumas directly affected how they responded to pressure.",
+        exp2P2: "A team of psychologists stepped in for the more severe cases, while I adapted how I ran each session so learners could build confidence in a consequence-free setting. The project is currently on standby.",
+        exp3Role: "Creative technologist",
+        exp3P1: "Nearly five years of freelance work taught me how to be autonomous and manage frustration on my own. Started off with clients from NGOs, real estate, and gaming industry. The content I edited and produced pulled in over 200K long-form views and 5M+ views in short-form. Outside of university and media work, I started building custom management tools for local businesses to automate operations, databases, and invoicing.",
+        exp3P2: "This stage of my career showed me how seemingly unrelated interests (human sciences, media, technology) actually overlap. Having delivered more than 50 audiovisual projects, I called it a wrap.",
+        exp4Title: "Youth for the Future",
+        exp4Role: "Public speaking instructor",
+        exp4P1: "We trained participants in groups of 20 to 30 while working individually with key moderators, alongside coordinating event decks and team logistics throughout the year.",
+        exp4P2: "Since no single method worked for everyone, I constantly adapted how I coached each student. Those simulations also created intense pressure that often triggered emotional breakdowns, requiring me to step in immediately to pull students aside and help them decompress.",
+        edu1Role: "Civil Engineering",
+        edu1Date: "2025 - present",
+        edu2Title: "San Roque Municipal School",
+        edu2Role: "Robotics",
+        edu3Title: "Vocational Training Center 402",
+        edu3Role: "Programming in Python, HTML and CSS",
+        edu4Role: "B.A. in Communication",
+        proj1Title: "CXT Systems",
+        proj1Role: "Flight and racing simulation peripherals",
+        proj1Date: "Ongoing",
+        proj1P1: "Designing custom flight and racing simulation peripherals by combining 3D printing with Arduino.",
+        proj2Title: "UTN Timetable Planner",
+        proj2Role: "Web tool for course schedules",
+        proj2P1: "Lightweight static site in HTML, CSS and JavaScript to view my university's course sections and spot schedule overlaps, serving as the first step toward a future educational portal with unified student self-management information.",
+        proj3Title: "Management software development for a local food business",
+        proj3Role: "Custom software and workflow automation",
+        proj3Date: "2026",
+        proj3P1: "Order management system to keep a daily record of the shop's operations across orders, inventory and finances"
+      },
+      es: {
+        cvLabel: "Mi curriculum",
+        copied: "Copiado",
+        role: "Estudiante de ingeniería civil",
+        bio: "Antes capacitaba a jóvenes en oratoria y hacía planos para obras, hoy digitalizo documentos viejos en mi universidad y diseño cosas mientras trato de sobrevivir la carrera.",
+        contactPrefix: "Para contactarme escribime a",
+        contactMiddle: "o encontrame en",
+        tabExperience: "Experiencia",
+        tabEducation: "Educación",
+        tabProjects: "Proyectos",
+        exp1Role: "Proyectista de planos conforme a obra",
+        exp1P1: "Entré a FCV Sur Vial para hacer planos conforme a obra de movimiento de suelos para Genneia, la empresa de energía renovables más grande de Argentina. Nos tocó ponernos al día con un atraso importante de documentación de obra, lo que para mí significó aprender muy sobre la marcha cómo funciona el proceso de documentación de un proyecto activo.",
+        exp1P2: "En el camino desarrollé atajos y métodos de trabajo que redujeron horas de tareas repetitivas en CAD a una fracción del tiempo.",
+        exp2Role: "Instructor y técnico",
+        exp2P1: "Sumarme a una autoescuela experimental enfocada en salud mental definitivamente no estaba en mis planes para este año, pero ahí estaba yo. Hice de puente entre la parte técnica y la enseñanza: adaptaba los entornos virtuales de manejo mientras capacitaba a más de 30 personas cuya ansiedad o traumas afectaban directo cómo respondían a la presión.",
+        exp2P2: "Un equipo de psicólogos intervenía en los casos más complejos, mientras yo adaptaba la dinámica de cada sesión para que pudieran ganar confianza en un entorno sin consecuencias reales. Hoy el proyecto está pausado.",
+        exp3Role: "Tecnólogo creativo",
+        exp3P1: "Casi cinco años trabajando de forma independiente me enseñaron a manejarme de forma autónoma y a gestionar la frustración por mi cuenta. Arranqué con clientes de ONGs, el rubro inmobiliario y la industria del gaming. El contenido que produje superó las 200 mil reproducciones en formato largo y más de 5 millones en formato corto. Por fuera de la facultad y los medios, empecé a desarrollar sistemas de gestión para comercios locales para automatizar operaciones, bases de datos y facturación.",
+        exp3P2: "Esta etapa me demostró cómo intereses que parecían no tener nada que ver (ciencias humanas, medios y tecnología) se cruzan todo el tiempo. Cerré esta faceta después de entregar más de 50 proyectos audiovisuales.",
+        exp4Title: "Juventud para el futuro",
+        exp4Role: "Instructor de oratoria",
+        exp4P1: "Entrenábamos a los participantes en grupos de 20 a 30 personas y trabajábamos de forma individual con los moderadores principales, además de armar presentaciones para eventos y coordinar la logística del equipo durante todo el año.",
+        exp4P2: "Como ningún método le servía a todos por igual, tenía que adaptar constantemente la forma de guiar a cada chico. Esos simulacros también generaban mucha presión y muchas veces terminaban en desbordes emocionales, por lo que había que intervenir en el momento para sacarlos del estado, ayudarlos a despejarse y que pudieran volver a enfocarse.",
+        edu1Role: "Ingeniería Civil",
+        edu1Date: "2025 - actualidad",
+        edu2Title: "Escuela Municipal San Roque",
+        edu2Role: "Robótica",
+        edu3Title: "Centro de Formación Profesional 402",
+        edu3Role: "Programación en Python, HTML y CSS",
+        edu4Role: "Licenciatura en Comunicación",
+        proj1Title: "CXT Systems",
+        proj1Role: "Periféricos de simulación de vuelo y carreras",
+        proj1Date: "En curso",
+        proj1P1: "Diseño de periféricos de simulación de vuelo y carreras combinando impresión 3D con Arduino.",
+        proj2Title: "Planificador de horarios UTN",
+        proj2Role: "Herramienta web para horarios de cursada",
+        proj2P1: "Página estática liviana en HTML, CSS y JavaScript para visualizar comisiones de mi universidad y detectar superposiciones horarias, fue el primer paso para más adelante crear un portal educativo con información unificada pertinente a la autogestión del estudiante.",
+        proj3Title: "Desarrollo de software de gestión para negocio de comida local",
+        proj3Role: "Software a medida y automatización",
+        proj3Date: "2026",
+        proj3P1: "Sistema de gestión de pedidos para llevar registro diario de las operaciones del local en cuanto a pedidos, inventario y economía"
+      },
+      de: {
+        cvLabel: "Mein Lebenslauf",
+        copied: "Kopiert",
+        role: "Bauingenieurwesen-Student",
+        bio: "Früher Rhetorik-Coach für Jugendliche und Zeichner für Bestandspläne im Erdbau; heute digitalisiere ich Archivakten an meiner Uni, entwerfe Dinge und versuche, die höhere Mathematik zu überleben.",
+        contactPrefix: "Für Kontakt schreib mir an",
+        contactMiddle: "oder melde dich auf",
+        tabExperience: "Erfahrung",
+        tabEducation: "Ausbildung",
+        tabProjects: "Projekte",
+        exp1Role: "Bestandsplan-Konstrukteur",
+        exp1P1: "Bei FCV Sur Vial war ich für Erdbau-Bestandspläne für Genneia zuständig, Argentiniens größtem Energieversorger für erneuerbare Energien. Wir mussten einen Rückstau überfälliger Erdbau-Unterlagen abarbeiten – für mich hieß das, Bau-Dokumentationsprozesse direkt im laufenden Betrieb zu lernen.",
+        exp1P2: "Dabei habe ich Zeichen-Shortcuts und Workflows aufgebaut, die stundenlange sich wiederholende CAD-Arbeit auf einen Bruchteil der Zeit verkürzt haben.",
+        exp2Role: "Instruktor und Techniker",
+        exp2P1: "In ein experimentelles Fahrprogramm mit Fokus auf mentale Gesundheit einzusteigen, stand 2026 definitiv nicht auf meiner Bingo-Karte – und doch war ich mittendrin. Ich bildete die Brücke zwischen Technik und Unterricht: Ich passte die virtuellen Fahrumgebungen an und coachte über 30 Teilnehmende, deren Angst oder Traumata direkt beeinflussten, wie sie unter Druck reagierten.",
+        exp2P2: "Ein Psychologenteam übernahm die schwereren Fälle, während ich jede Einheit so anpasste, dass die Teilnehmenden in einem folgenfreien Umfeld Selbstvertrauen aufbauen konnten. Das Projekt liegt aktuell auf Eis.",
+        exp3Role: "Creative Technologist",
+        exp3P1: "Fast fünf Jahre Freelance-Arbeit haben mich gelehrt, eigenständig zu arbeiten und mit Frust allein klarzukommen. Angefangen habe ich mit Kunden aus NGOs, Immobilien und der Gaming-Branche. Die Inhalte, die ich geschnitten und produziert habe, erreichten über 200.000 Views im Langformat und über 5 Millionen im Kurzformat. Neben Uni und Medien begann ich, maßgeschneiderte Management-Tools für lokale Betriebe zu entwickeln, um Abläufe, Datenbanken und Rechnungsstellung zu automatisieren.",
+        exp3P2: "Diese Phase hat mir gezeigt, wie scheinbar getrennte Interessen (Geistes- und Humanwissenschaften, Medien, Technologie) ineinander greifen. Nachdem ich mehr als 50 audiovisuelle Projekte abgeliefert hatte, habe ich einen Schlussstrich gezogen.",
+        exp4Title: "Jugend für die Zukunft",
+        exp4Role: "Rhetorik-Trainer",
+        exp4P1: "Wir haben Teilnehmende in Gruppen von 20 bis 30 Personen trainiert und Schlüsselrollen in Moderationsformaten einzeln begleitet – zusätzlich zu Event-Präsentationen und Team-Logistik über das ganze Jahr hinweg.",
+        exp4P2: "Da keine Methode für alle gleichermaßen funktionierte, musste ich mein Coaching ständig auf die einzelne Person zuschneiden. Die Simulationen erzeugten zudem starken Druck, der oft zu emotionalen Zusammenbrüchen führte, sodass ich sofort eingreifen musste, um Jugendliche kurz beiseitezunehmen und zur Ruhe kommen zu lassen.",
+        edu1Role: "Bauingenieurwesen",
+        edu1Date: "2025 - aktuell",
+        edu2Title: "Städtische Schule San Roque",
+        edu2Role: "Robotik",
+        edu3Title: "Berufsbildungszentrum 402",
+        edu3Role: "Programmierung in Python, HTML und CSS",
+        edu4Role: "Kommunikationswissenschaft",
+        proj1Title: "CXT Systems",
+        proj1Role: "Flug- und Rennsimulations-Peripherie",
+        proj1Date: "Laufend",
+        proj1P1: "Entwicklung eigener Flug- und Rennsimulations-Peripherie durch die Kombination von 3D-Druck und Arduino.",
+        proj2Title: "UTN-Stundenplan-Planer",
+        proj2Role: "Web-Tool für Kurszeiten",
+        proj2P1: "Schlanke statische Seite in HTML, CSS und JavaScript zur Anzeige der Kurse meiner Universität und zum Erkennen von Zeitüberschneidungen – der erste Schritt hin zu einem Bildungsportal mit gebündelten Infos zur Selbstorganisation von Studierenden.",
+        proj3Title: "Entwicklung einer Verwaltungssoftware für einen lokalen Gastronomiebetrieb",
+        proj3Role: "Individuelle Software und Workflow-Automatisierung",
+        proj3Date: "2026",
+        proj3P1: "Bestell- und Verwaltungssystem zur täglichen Erfassung des Betriebsablaufs rund um Bestellungen, Lagerbestand und Finanzen"
+      },
+      it: {
+        cvLabel: "Mio curriculum",
+        copied: "Copiato",
+        role: "Studente di ingegneria civile",
+        bio: "Prima facevo coaching di public speaking e disegnavo piante as-built per movimenti terra; oggi digitalizzo documenti d'archivio all'università, progetto cose e cerco di sopravvivere ad analisi matematica.",
+        contactPrefix: "Per contattarmi scrivimi a",
+        contactMiddle: "oppure trovami su",
+        tabExperience: "Esperienza",
+        tabEducation: "Formazione",
+        tabProjects: "Progetti",
+        exp1Role: "Disegnatore as-built",
+        exp1P1: "Sono entrato in FCV Sur Vial per occuparmi dei disegni as-built di movimento terra per Genneia, la principale azienda di energie rinnovabili in Argentina. Il nostro compito era smaltire un arretrato di documentazione sui movimenti terra, il che per me ha significato imparare sul campo i flussi di documentazione di cantiere.",
+        exp1P2: "Lungo il percorso ho creato scorciatoie di disegno e flussi di lavoro che hanno ridotto ore di lavoro CAD ripetitivo a una frazione del tempo.",
+        exp2Role: "Istruttore e tecnico",
+        exp2P1: "Entrare in un programma sperimentale di guida incentrato sulla salute mentale non era di certo sul mio bingo del 2026, eppure eccoci qui. Ero il ponte tra configurazione tecnica e istruzione: adattavo gli ambienti di guida virtuali mentre seguivo oltre 30 allievi la cui ansia o i cui traumi influivano direttamente sul modo in cui reagivano alla pressione.",
+        exp2P2: "Un team di psicologi interveniva sui casi più complessi, mentre io adattavo ogni sessione così che potessero costruire sicurezza in un contesto senza conseguenze reali. Il progetto è attualmente in stand-by.",
+        exp3Role: "Creative technologist",
+        exp3P1: "Quasi cinque anni di lavoro freelance mi hanno insegnato a essere autonomo e a gestire la frustrazione da solo. Ho iniziato con clienti del mondo NGO, immobiliare e gaming. I contenuti che ho montato e prodotto hanno superato le 200 mila visualizzazioni nel formato lungo e i 5 milioni in quello breve. Fuori dall'università e dai media ho iniziato a creare strumenti gestionali su misura per attività locali per automatizzare operazioni, database e fatturazione.",
+        exp3P2: "Questa fase del mio percorso mi ha mostrato come interessi apparentemente scollegati (scienze umane, media, tecnologia) in realtà si intreccino. Dopo aver consegnato più di 50 progetti audiovisivi, ho chiuso quel capitolo.",
+        exp4Title: "Gioventù per il futuro",
+        exp4Role: "Istruttore di public speaking",
+        exp4P1: "Allenavamo i partecipanti in gruppi da 20 a 30 persone lavorando individualmente con i moderatori chiave, oltre a coordinare presentazioni per gli eventi e logistica del team durante tutto l'anno.",
+        exp4P2: "Dato che nessun metodo funzionava per tutti, adattavo continuamente il modo di seguire ogni studente. Quelle simulazioni creavano anche una pressione intensa che spesso portava a crolli emotivi, richiedendo il mio intervento immediato per portare i ragazzi in disparte e aiutarli a riprendere fiato.",
+        edu1Role: "Ingegneria Civile",
+        edu1Date: "2025 - attualmente",
+        edu2Title: "Scuola Municipale San Roque",
+        edu2Role: "Robotica",
+        edu3Title: "Centro di Formazione Professionale 402",
+        edu3Role: "Programmazione in Python, HTML e CSS",
+        edu4Role: "Laurea in Comunicazione",
+        proj1Title: "CXT Systems",
+        proj1Role: "Periferiche di simulazione di volo e guida",
+        proj1Date: "In corso",
+        proj1P1: "Progettazione di periferiche di simulazione di volo e guida combinando stampa 3D e Arduino.",
+        proj2Title: "Pianificatore di orari UTN",
+        proj2Role: "Strumento web per orari dei corsi",
+        proj2P1: "Sito statico leggero in HTML, CSS e JavaScript per visualizzare i corsi della mia università e individuare sovrapposizioni di orario, come primo passo verso un futuro portale formativo con informazioni unificate per l'autogestione degli studenti.",
+        proj3Title: "Sviluppo di software gestionale per un'attività di ristorazione locale",
+        proj3Role: "Software su misura e automazione dei processi",
+        proj3Date: "2026",
+        proj3P1: "Sistema di gestione degli ordini per registrare ogni giorno l'attività del locale tra ordini, inventario ed economia"
+      },
+      fr: {
+        cvLabel: "Mon CV",
+        copied: "Copié",
+        role: "Étudiant en génie civil",
+        bio: "Avant, j'animais des ateliers d'éloquence et réalisais des plans de récolement en terrassement ; aujourd'hui, je numérise des archives à la fac, je conçois des choses et j'essaie de survivre aux maths.",
+        contactPrefix: "Pour me contacter, écris-moi à",
+        contactMiddle: "ou retrouve-moi sur",
+        tabExperience: "Expérience",
+        tabEducation: "Formation",
+        tabProjects: "Projets",
+        exp1Role: "Projeteur plans de récolement",
+        exp1P1: "J'ai rejoint FCV Sur Vial pour réaliser les plans de récolement de terrassement pour Genneia, le plus grand producteur d'énergie renouvelable d'Argentine. Notre mission était de résorber un retard sur la documentation de terrassement, ce qui a signifié pour moi d'apprendre les procédures de documentation de chantier sur le tas.",
+        exp1P2: "Au passage, j'ai mis au point des raccourcis de dessin et des workflows qui ont réduit des heures de CAO répétitive à une fraction du temps.",
+        exp2Role: "Instructeur et technicien",
+        exp2P1: "Rejoindre un programme expérimental de conduite centré sur la santé mentale n'était clairement pas prévu sur ma carte de 2026, et pourtant j'y étais. J'assurais le lien entre configuration technique et formation : j'adaptais les environnements de conduite virtuels tout en coachant plus de 30 apprenants dont l'anxiété ou les traumatismes influençaient directement leur réaction face à la pression.",
+        exp2P2: "Une équipe de psychologues intervenait sur les cas les plus lourds, pendant que j'adaptais chaque séance pour leur permettre de gagner en confiance dans un cadre sans conséquences réelles. Le projet est actuellement en pause.",
+        exp3Role: "Creative technologist",
+        exp3P1: "Près de cinq ans en freelance m'ont appris à être autonome et à gérer la frustration par moi-même. J'ai commencé avec des clients dans les ONG, l'immobilier et le gaming. Les contenus que j'ai montés et produits ont dépassé les 200 k vues en format long et les 5 M en format court. En parallèle de la fac et des médias, j'ai commencé à créer des outils de gestion sur mesure pour des commerces locaux afin d'automatiser opérations, bases de données et facturation.",
+        exp3P2: "Cette étape m'a montré à quel point des centres d'intérêt en apparence éloignés (sciences humaines, médias, technologie) se recoupent. Après avoir livré plus de 50 projets audiovisuels, j'ai bouclé ce chapitre.",
+        exp4Title: "Jeunesse pour l'avenir",
+        exp4Role: "Formateur en prise de parole",
+        exp4P1: "Nous formions les participants par groupes de 20 à 30 tout en accompagnant individuellement les modérateurs clés, en plus de coordonner les supports d'événements et la logistique d'équipe tout au long de l'année.",
+        exp4P2: "Comme aucune méthode ne convenait à tout le monde, j'adaptais sans cesse mon accompagnement à chaque élève. Ces simulations créaient aussi une forte pression qui déclenchait souvent des craquages émotionnels, m'obligeant à intervenir sur-le-champ pour les isoler un instant et les aider à décompresser.",
+        edu1Role: "Génie Civil",
+        edu1Date: "2025 - actuellement",
+        edu2Title: "École Municipale San Roque",
+        edu2Role: "Robotique",
+        edu3Title: "Centre de Formation Professionnelle 402",
+        edu3Role: "Programmation en Python, HTML et CSS",
+        edu4Role: "Licence en Communication",
+        proj1Title: "CXT Systems",
+        proj1Role: "Périphériques de simulation de vol et de course",
+        proj1Date: "En cours",
+        proj1P1: "Conception de périphériques de simulation de vol et de course alliant impression 3D et Arduino.",
+        proj2Title: "Planificateur d'emplois du temps UTN",
+        proj2Role: "Outil web pour emplois du temps",
+        proj2P1: "Site statique léger en HTML, CSS et JavaScript pour afficher les groupes de mon université et repérer les chevauchements horaires, première étape vers un futur portail éducatif réunissant les infos utiles à l'autogestion étudiante.",
+        proj3Title: "Développement d'un logiciel de gestion pour un commerce alimentaire local",
+        proj3Role: "Logiciels sur mesure et automatisation des flux",
+        proj3Date: "2026",
+        proj3P1: "Système de gestion des commandes pour assurer le suivi quotidien de l'activité du commerce : commandes, stocks et finances"
+      },
+      ru: {
+        cvLabel: "Моё резюме",
+        copied: "Скопировано",
+        role: "Студент направления «Гражданское строительство»",
+        bio: "Раньше учил подростков ораторскому искусству и делал исполнительные чертежи по земляным работам; сейчас оцифровываю архивы в университете, проектирую штуки и пытаюсь пережить матан.",
+        contactPrefix: "Написать мне можно на",
+        contactMiddle: "или найти меня в",
+        tabExperience: "Опыт",
+        tabEducation: "Образование",
+        tabProjects: "Проекты",
+        exp1Role: "Инженер-чертежник исполнительной документации",
+        exp1P1: "Я пришел в FCV Sur Vial делать исполнительные чертежи земляных работ для Genneia — крупнейшей компании возобновляемой энергетики в Аргентине. Нам нужно было разобрать завал просроченной документации по земляным работам, и для меня это означало осваивать строительный документооборот прямо в процессе.",
+        exp1P2: "По ходу дела я собрал шорткаты и рабочие процессы, которые сократили часы рутинной работы в CAD до малой доли времени.",
+        exp2Role: "Инструктор и техник",
+        exp2P1: "Попасть в экспериментальную программу вождения с фокусом на ментальное здоровье точно не входило в мои планы на 2026 год, но я там оказался. Я был связующим звеном между технической настройкой и обучением: адаптировал виртуальные среды вождения и вел более 30 учеников, чья тревожность или прошлые травмы напрямую влияли на реакцию под давлением.",
+        exp2P2: "Команда психологов подключалась к более тяжелым случаям, а я подстраивал каждое занятие, чтобы люди могли набрать уверенность в среде без реальных последствий. Сейчас проект на паузе.",
+        exp3Role: "Креативный технолог",
+        exp3P1: "Почти пять лет фриланса научили меня работать автономно и самому справляться с фрустрацией. Я начинал с клиентов из НКО, недвижимости и гейминга. Ролики, которые я смонтировал и спродюсировал, набрали 200 тыс.+ просмотров в длинном формате и 5 млн+ в коротком. Параллельно с учебой и медиа я начал делать кастомные системы учета для локального бизнеса, чтобы автоматизировать процессы, базы данных и выставление счетов.",
+        exp3P2: "Этот этап показал мне, как на первый взгляд несвязанные интересы (гуманитарные науки, медиа, технологии) на самом деле пересекаются. Сдав больше 50 аудиовизуальных проектов, я закрыл эту главу.",
+        exp4Title: "Молодежь ради будущего",
+        exp4Role: "Тренер по ораторскому искусству",
+        exp4P1: "Мы тренировали участников группами по 20–30 человек и индивидуально работали с ключевыми модераторами, а также координировали презентации для мероприятий и командную логистику в течение года.",
+        exp4P2: "Поскольку один и тот же подход не работал для всех, мне приходилось постоянно подстраивать работу под каждого ученика. Симуляции также создавали сильное напряжение, которое нередко приводило к эмоциональным срывам — приходилось сразу отводить человека в сторону и помогать ему выдохнуть и прийти в себя.",
+        edu1Role: "Гражданское строительство",
+        edu1Date: "2025 - настоящее время",
+        edu2Title: "Муниципальная школа Сан-Роке",
+        edu2Role: "Робототехника",
+        edu3Title: "Центр профессионального обучения 402",
+        edu3Role: "Программирование на Python, HTML и CSS",
+        edu4Role: "Коммуникации",
+        proj1Title: "CXT Systems",
+        proj1Role: "Периферия для авиа- и автосимуляторов",
+        proj1Date: "В процессе",
+        proj1P1: "Проектирование периферии для авиа- и автосимуляторов с сочетанием 3D-печати и Arduino.",
+        proj2Title: "Планировщик расписания UTN",
+        proj2Role: "Веб-инструмент для расписания пар",
+        proj2P1: "Легкий статический сайт на HTML, CSS и JavaScript для просмотра групп в моем университете и выявления накладок в расписании — первый шаг к будущему образовательному порталу с единой информацией для студенческого самоуправления.",
+        proj3Title: "Разработка ПО для управления локальным бизнесом в сфере питания",
+        proj3Role: "Кастомный софт и автоматизация процессов",
+        proj3Date: "2026",
+        proj3P1: "Система учета заказов для ежедневной фиксации работы заведения по заказам, остаткам и финансам"
+      }
+    };
+    const cvFiles = {
+      es: "cv/fprosiuk-cv-es.pdf",
+      en: "cv/fprosiuk-cv-en.pdf",
+      de: "cv/fprosiuk-cv-en.pdf",
+      it: "cv/fprosiuk-cv-en.pdf",
+      fr: "cv/fprosiuk-cv-en.pdf",
+      ru: "cv/fprosiuk-cv-en.pdf"
+    };
+    const cvLink = document.getElementById("cv-download");
+    const i18nElements = document.querySelectorAll("[data-i18n]");
+    let langIndex = 0;
+    let wipeTimeout;
+
+    function applyTranslations(langCode) {
+      const dict = translations[langCode] || translations.en;
+      document.documentElement.lang = langCode;
+      i18nElements.forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) {
+          el.textContent = dict[key];
+        } else if (translations.en[key]) {
+          el.textContent = translations.en[key];
+        }
+      });
+
+      if (cvLink) {
+        cvLink.href = cvFiles[langCode] || cvFiles.en;
+
+      }
+
+      if (cvLink) {
+        cvLink.addEventListener("click", async (e) => {
+          const fileUrl = cvLink.getAttribute("href");
+          if (!fileUrl) return;
+
+          try {
+            e.preventDefault();
+            const response = await fetch(fileUrl);
+            if (!response.ok) throw new Error("Network response was not ok");
+
+            const blob = await response.blob();
+            const blobUrl = URL.createObjectURL(blob);
+            const fileName = fileUrl.split("/").pop() || "CV";
+
+            const tempLink = document.createElement("a");
+            tempLink.href = blobUrl;
+            tempLink.download = fileName;
+            document.body.appendChild(tempLink);
+            tempLink.click();
+            tempLink.remove();
+
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+          } catch (_) {
+            window.open(fileUrl, "_blank", "noopener,noreferrer");
+          }
+        });
+      }
+    }
+
+    function setSplitGreetingText(text) {
+      greetingText.innerHTML = "";
+      Array.from(text).forEach((char, idx) => {
+        const span = document.createElement("span");
+        span.className = "char";
+        span.style.setProperty("--i", idx);
+        span.textContent = char === " " ? "\u00A0" : char;
+        greetingText.appendChild(span);
+      });
+    }
+
+    function renderLanguage(index) {
+      const lang = languages[index];
+      setSplitGreetingText(lang.text);
+      greetingFlag.innerHTML = lang.flag;
+      greetingBtn.setAttribute("aria-label", `Language: ${lang.label}. Click to switch.`);
+      applyTranslations(lang.code);
+    }
+
+    renderLanguage(langIndex);
+
+    greetingBtn.addEventListener("click", () => {
+      clearTimeout(wipeTimeout);
+      const currentChars = greetingText.querySelectorAll(".char").length;
+      const outDuration = 220 + currentChars * 14;
+
+      greetingBtn.classList.remove("is-wiping-in");
+      greetingBtn.classList.add("is-changing", "is-wiping-out");
+      document.body.classList.add("is-lang-fading");
+
+      wipeTimeout = setTimeout(() => {
+        langIndex = (langIndex + 1) % languages.length;
+        renderLanguage(langIndex);
+
+        const nextChars = greetingText.querySelectorAll(".char").length;
+        const inDuration = 320 + nextChars * 18;
+
+        greetingBtn.classList.remove("is-wiping-out");
+        void greetingBtn.offsetWidth;
+        greetingBtn.classList.add("is-wiping-in");
+
+        requestAnimationFrame(() => {
+          document.body.classList.remove("is-lang-fading");
+        });
+
+        setTimeout(() => {
+          greetingBtn.classList.remove("is-wiping-in", "is-changing");
+        }, inDuration);
+      }, outDuration);
+    });
+  </script>
+
+  <!-- Smooth scroll script -->
+  <script>
+    (() => {
+      let currentScroll = window.scrollY;
+      let targetScroll = window.scrollY;
+      let rafId = null;
+
+      function animateScroll() {
+        currentScroll += (targetScroll - currentScroll) * 0.1;
+        window.scrollTo(0, currentScroll);
+
+        if (Math.abs(targetScroll - currentScroll) > 0.4) {
+          rafId = requestAnimationFrame(animateScroll);
+        } else {
+          currentScroll = targetScroll;
+          window.scrollTo(0, currentScroll);
+          rafId = null;
+        }
+      }
+
+      window.addEventListener("wheel", (e) => {
+        if (e.ctrlKey) return;
+        e.preventDefault();
+
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        targetScroll = Math.max(0, Math.min(maxScroll, targetScroll + e.deltaY));
+
+        if (!rafId) {
+          currentScroll = window.scrollY;
+          rafId = requestAnimationFrame(animateScroll);
+        }
+      }, { passive: false });
+
+      window.addEventListener("scroll", () => {
+        if (!rafId) {
+          currentScroll = window.scrollY;
+          targetScroll = window.scrollY;
+        }
+      });
+    })();
+  </script>
+
+</body>
+
+</html>

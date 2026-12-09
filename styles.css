@@ -1,0 +1,546 @@
+@font-face {
+  font-family: "Switzer Variable";
+  src:
+    local("Switzer Variable"),
+    url("fonts/SWITZER-VARIABLE.TTF") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #ffffff;
+  --text-primary: #1c1c1e;
+  --text-secondary: #505050;
+  --text-muted: #8e8e93;
+  --tab-inactive: #a1a1a6;
+  --pill-bg: #f5f5f5;
+  --pill-bg-hover: #ececec;
+  --tab-surface: #f5f5f5;
+  --global-font: 16px;
+  --body-font: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: "Switzer Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: var(--body-font);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page>*:not(.top-bar),
+.greeting-flag {
+  transition: opacity 0.2s ease;
+}
+
+body.is-lang-fading .page>*:not(.top-bar),
+body.is-lang-fading .greeting-flag {
+  opacity: 0;
+}
+
+.page {
+  margin-left: 35%;
+  margin-right: 35%;
+  padding-top: 84px;
+  padding-bottom: 140px;
+}
+
+.bottom-blur {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 300px;
+  pointer-events: none;
+  z-index: 20;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(10px);
+  background: linear-gradient(to bottom,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.45) 60%,
+      rgba(255, 255, 255, 1) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 45%, #000 85%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 45%, #000 85%);
+}
+
+.top-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 42px;
+}
+
+.brand-mark {
+  color: var(--text-primary);
+  line-height: 0;
+  margin-bottom: 6px;
+}
+
+.greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.greeting-text {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--bg, #ffffff);
+  padding-right: 4px;
+  /* Sin mask-image ni overflow:hidden para que el blur no se corte en los bordes */
+}
+
+.greeting-text .char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0) translateX(0);
+}
+
+/* Mantiene el espacio fijo en el layout y recorta el desplazamiento */
+.greeting-flag {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 10px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* La bandera viaja hacia la izquierda ("detrás" del texto) */
+.greeting-flag svg {
+  display: block;
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+/* En hover o mientras cambia el idioma: se mete detrás del texto */
+.greeting:hover .greeting-flag svg,
+.greeting.is-changing .greeting-flag svg {
+  transform: translateX(-16px);
+  opacity: 0;
+}
+
+/* Estado intermedio del texto al hacer click */
+/* Solo el texto de bienvenida aplica blur sin bajar la opacidad */
+/* Barrido de salida letra por letra */
+.greeting.is-wiping-out .greeting-text .char {
+  animation: charWipeOut 0.26s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: calc(var(--i) * 16ms);
+}
+
+/* Barrido de entrada letra por letra */
+.greeting.is-wiping-in .greeting-text .char {
+  opacity: 0;
+  filter: blur(3px);
+  transform: translateY(3px) translateX(-2px);
+  animation: charWipeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i) * 18ms);
+}
+
+@keyframes charWipeOut {
+  0% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0) translateX(0);
+  }
+
+  100% {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(-3px) translateX(2px);
+  }
+}
+
+@keyframes charWipeIn {
+  0% {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(3px) translateX(-2px);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0) translateX(0);
+  }
+}
+
+.sound-btn {
+  border: 0;
+  background: transparent;
+  padding: 2px;
+  color: #b4b4ba;
+  cursor: pointer;
+  line-height: 0;
+  transition: color 0.15s ease;
+}
+
+.sound-btn:hover {
+  color: var(--text-primary);
+}
+
+.name {
+  margin: 0;
+  font-size: var(--global-font);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.role {
+  margin: 0 0 22px;
+  font-size: var(--global-font);
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: -0.01em;
+}
+
+.bio {
+  margin: 0 0 22px;
+  font-size: var(--global-font);
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.exp {
+  margin: 0 0 16px;
+  font-size: var(--body-font);
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.contact {
+  margin: 0;
+  font-size: var(--body-font);
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: -0.01em;
+}
+
+.email-pill {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: baseline;
+  margin: 0 2px;
+  padding: 2px 9px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--pill-bg);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background-color 0.4s ease;
+  text-decoration: none;
+}
+
+.email-pill:hover,
+.email-pill:focus-visible {
+  background-color: var(--pill-bg-hover);
+  outline: none;
+}
+
+.email-text {
+  display: inline-block;
+  transition: opacity 0.16s ease, filter 0.16s ease;
+}
+
+.email-pill.is-fading .email-text {
+  opacity: 0.35;
+  filter: blur(2px);
+}
+
+.email-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  margin-left: 0;
+  opacity: 0;
+  overflow: hidden;
+  color: #636366;
+  transition: width 0.4s ease, margin-left 0.4s ease, opacity 0.4s ease;
+}
+
+.email-pill:hover .email-icon-copy,
+.email-pill:focus-visible .email-icon-copy {
+  width: 12px;
+  margin-left: 6px;
+  opacity: 1;
+}
+
+.email-pill.is-copied .email-icon-copy {
+  width: 0;
+  margin-left: 0;
+  opacity: 0;
+}
+
+.email-pill.is-copied .email-icon-check {
+  width: 12px;
+  margin-left: 6px;
+  opacity: 1;
+}
+
+.intro-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.intro-header .role {
+  margin-bottom: 22px;
+}
+
+.cv-pill {
+  flex-shrink: 0;
+  margin: 2px 0 0;
+  padding: 4px 11px;
+}
+
+.text-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hero-canvas-wrap {
+  width: 100%;
+  height: 80px;
+  overflow: hidden;
+  margin: 2.5rem auto 2.25rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+
+#top-visual {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Sliding tab indicator with curved caps and squared panel */
+.tabbed-section {
+  margin-top: 4px;
+}
+
+.tabs-bar {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 28px;
+}
+
+.tab-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 28px;
+  background-color: var(--tab-surface);
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, width;
+}
+
+.tab-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 14px;
+  border: 0;
+  background-color: transparent;
+  color: var(--tab-inactive);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.tab-btn:hover,
+.tab-btn:focus-visible {
+  color: var(--text-primary);
+  outline: none;
+}
+
+.tab-btn.is-active {
+  color: var(--text-primary);
+}
+
+.tab-label {
+  position: relative;
+  z-index: 2;
+}
+
+.tab-cap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  height: 28px;
+  fill: var(--tab-surface);
+  pointer-events: none;
+}
+
+.tab-cap-left {
+  right: 100%;
+  margin-right: -0.5px;
+}
+
+.tab-cap-right {
+  left: 100%;
+  margin-left: -0.5px;
+}
+
+.tabs-panel-shell {
+  position: relative;
+  z-index: 1;
+  background-color: var(--tab-surface);
+  border-radius: 0;
+  padding: 26px 24px 30px;
+}
+
+.tab-panel {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.tab-panel.is-visible {
+  opacity: 1;
+}
+
+.experience {
+  margin-top: 0;
+  font-size: var(--body-font);
+}
+
+.exp-item {
+  margin-bottom: 36px;
+}
+
+.exp-item:last-child {
+  margin-bottom: 0;
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.exp-company {
+  margin: 0;
+  font-size: var(--body-font);
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.exp-role {
+  margin: 0;
+  font-size: var(--body-font);
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: -0.01em;
+}
+
+.exp-date {
+  font-size: var(--body-font);
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: -0.01em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.exp-body p {
+  margin: 0 0 12px;
+  font-size: var(--body-font);
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+}
+
+.exp-body p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 960px) {
+  .page {
+    margin-left: 16%;
+    margin-right: 16%;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    margin-left: 24px;
+    margin-right: 24px;
+    padding-top: 48px;
+  }
+
+  .tabs-bar {
+    gap: 16px;
+  }
+
+  .tab-indicator {
+    height: 24px;
+  }
+
+  .tab-btn {
+    height: 24px;
+    padding: 0 10px;
+  }
+
+  .tab-cap {
+    width: 28px;
+    height: 24px;
+  }
+
+  .tabs-panel-shell {
+    padding: 20px 16px 24px;
+  }
+}
